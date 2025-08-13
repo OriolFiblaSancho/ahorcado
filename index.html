@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main>
+        <h1> Check different hangman games made by different AI agents</h1>
+        <h3><b>Prompt:</b> Make a hangman game in HTML, CSS AND JavaScript.</h3>
+        <div id="buttons">
+            <button class="game-btn" data-game="game0">My version</button>
+            <button class="game-btn" data-game="game1">GPT 4.1</button>
+            <button class="game-btn" data-game="game2">GPT 5</button>
+            <button class="game-btn" data-game="game3">Claude 3.7</button>
+        </div>
+        <div id="gameContainer">
+            <iframe id="gameFrame" title="Hangman game"></iframe>
+        </div>
+    </main>
+    <script>
+        (function() {
+            const gameMap = {
+                game1: 'GPT-4.1/index.html',
+                game2: 'GPT-5/index.html',
+                game3: 'Claude Sonneet 3.7/index.html'
+            };
+
+            const frame = document.getElementById('gameFrame');
+        const buttons = Array.from(document.querySelectorAll('.game-btn'));
+
+        buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.game;
+                    const url = gameMap[key];
+                    if (!url) {
+                        alert('Game not found, what the hell');
+                        return;
+                    }
+                    frame.src = url; // carga el juego en el contenedor permanente
+            // Marcar botón activo visualmente
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

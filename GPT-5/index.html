@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hangman (Ahorcado) — GPT-5</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Hangman <span class="muted">/ Ahorcado</span></h1>
+        <div class="stats" aria-label="Game statistics">
+          <span>Wins: <strong id="wins">0</strong></span>
+          <span class="dot">·</span>
+          <span>Losses: <strong id="losses">0</strong></span>
+        </div>
+      </header>
+
+      <section class="game">
+        <figure class="gallows" aria-label="Hangman drawing">
+          <svg class="hangman" viewBox="0 0 200 200" role="img" aria-hidden="true">
+            <!-- Base & frame -->
+            <line x1="10" y1="190" x2="190" y2="190" class="frame" />
+            <line x1="40" y1="190" x2="40" y2="20" class="frame" />
+            <line x1="37" y1="20" x2="120" y2="20" class="frame" />
+            <line x1="120" y1="20" x2="120" y2="45" class="frame" />
+
+            <!-- Parts revealed with wrong guesses -->
+            <circle id="head" cx="120" cy="60" r="15" class="part hidden" />
+            <line id="body" x1="120" y1="75" x2="120" y2="120" class="part hidden" />
+            <line id="armL" x1="120" y1="85" x2="100" y2="100" class="part hidden" />
+            <line id="armR" x1="120" y1="85" x2="140" y2="100" class="part hidden" />
+            <line id="legL" x1="120" y1="120" x2="100" y2="145" class="part hidden" />
+            <line id="legR" x1="120" y1="120" x2="140" y2="145" class="part hidden" />
+          </svg>
+        </figure>
+
+        <section class="board" aria-live="polite">
+          <div id="word" class="word" aria-label="Word to guess" role="group"></div>
+          <p class="meta">
+            Wrong: <span id="wrong-letters" class="wrong-letters" aria-label="Wrong letters"></span>
+            <span class="dot">·</span>
+            Lives: <strong id="lives">6</strong>
+          </p>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="controls">
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard" role="group"></div>
+        <div class="buttons">
+          <button id="new-game" class="btn primary" type="button">New Game</button>
+          <button id="reveal" class="btn" type="button" title="Give up and reveal">Reveal</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>Tip: You can also use your physical keyboard (A–Z) to guess letters.</small>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

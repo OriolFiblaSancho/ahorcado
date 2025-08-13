@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Hangman Game</h1>
+        <p>Use the keyboard to guess the word!</p>
+        
+        <div class="game-container">
+            <div class="hangman-box">
+                <svg height="250" width="200" class="hangman-drawing">
+                    <!-- Gallows -->
+                    <line x1="40" y1="230" x2="160" y2="230" class="gallows"></line>
+                    <line x1="60" y1="230" x2="60" y2="30" class="gallows"></line>
+                    <line x1="60" y1="30" x2="140" y2="30" class="gallows"></line>
+                    <line x1="140" y1="30" x2="140" y2="50" class="gallows"></line>
+                    
+                    <!-- Hangman parts (hidden initially) -->
+                    <circle cx="140" cy="70" r="20" class="man-part head hidden"></circle>
+                    <line x1="140" y1="90" x2="140" y2="150" class="man-part body hidden"></line>
+                    <line x1="140" y1="100" x2="110" y2="130" class="man-part arm-left hidden"></line>
+                    <line x1="140" y1="100" x2="170" y2="130" class="man-part arm-right hidden"></line>
+                    <line x1="140" y1="150" x2="110" y2="190" class="man-part leg-left hidden"></line>
+                    <line x1="140" y1="150" x2="170" y2="190" class="man-part leg-right hidden"></line>
+                </svg>
+            </div>
+            
+            <div class="game-info">
+                <div class="word-display" id="wordDisplay"></div>
+                <div class="hint-text">Hint: <span id="hint">Computer related term</span></div>
+                <div class="incorrect-letters">
+                    <p>Incorrect Letters:</p>
+                    <div id="incorrectLetters" class="letters"></div>
+                </div>
+                <div class="guesses-left">
+                    <p>Guesses Left: <span id="guessesLeft">6</span></p>
+                </div>
+                <div class="message" id="message"></div>
+            </div>
+        </div>
+        
+        <div class="keyboard" id="keyboard"></div>
+        
+        <div class="controls">
+            <button id="newGameBtn" class="btn">New Game</button>
+            <button id="hintBtn" class="btn">Show Hint</button>
+        </div>
+        
+        <div class="game-stats">
+            <p>Wins: <span id="winCount">0</span></p>
+            <p>Losses: <span id="lossCount">0</span></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
