@@ -23,6 +23,7 @@
     <script>
         (function() {
             const gameMap = {
+                game0: 'myVersion/index.html',
                 game1: 'GPT-4.1/index.html',
                 game2: 'GPT-5/index.html',
                 game3: 'Claude Sonneet 3.7/index.html'
@@ -30,6 +31,15 @@
 
             const frame = document.getElementById('gameFrame');
         const buttons = Array.from(document.querySelectorAll('.game-btn'));
+
+        // Load "My version" by default on first load
+        const defaultKey = 'game0';
+        const defaultUrl = gameMap[defaultKey];
+        if (defaultUrl) {
+            frame.src = defaultUrl;
+            // Mark the default button as active
+            buttons.forEach(b => b.classList.toggle('active', b.dataset.game === defaultKey));
+        }
 
         buttons.forEach(btn => {
                 btn.addEventListener('click', () => {
